@@ -64,7 +64,7 @@ class AutoHeadResponseTest {
         environment { config = config("gzip") }
         application { configure() }
 
-        // Compressed, the length is unknown and the engine would send Content-Length: 0 -- an empty page.
+        // Compressed, the length is unknown, so the HEAD couldn't report it (before Ktor 3.6.2: Content-Length: 0).
         val gzipped = client.get("/en/home") { header(HttpHeaders.AcceptEncoding, "gzip") }
         assertEquals("gzip", gzipped.headers[HttpHeaders.ContentEncoding], "the GET does compress")
 

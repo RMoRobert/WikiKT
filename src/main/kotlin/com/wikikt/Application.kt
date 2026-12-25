@@ -74,8 +74,9 @@ fun Application.module() {
         gzip {
             matchContentType(ContentType.Text.Any, ContentType.Application.Json, ContentType.Application.JavaScript, ContentType.Image.SVG)
             minimumSize(1024)
-            // A HEAD has no body to compress, and with no compressed length to report the engine would
-            // send Content-Length: 0, claiming an empty page, rather than the real size.
+            // A HEAD has no body to compress. Compressed, its length isn't known up front, so the HEAD
+            // couldn't report it (before Ktor 3.6.2 the engine even sent Content-Length: 0, claiming an
+            // empty page); uncompressed, it reports the page's real size.
             condition { request.local.method != HttpMethod.Head }
         }
     }

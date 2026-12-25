@@ -1,5 +1,5 @@
 {{! Mermaid diagrams (```mermaid fences). Follows mermaidCdn, NOT assetsCdn -- like the two webfonts
-    this one is big enough (~5.5 MB) to warrant its own switch, and defaults to the CDN. Nothing is
+    this one is big enough (~5.8 MB) to warrant its own switch, and defaults to the CDN. Nothing is
     fetched on a page without a diagram on it: page-mermaid.js loads the library lazily, from whichever
     of the two URLs below it is handed here. Include this BEFORE highlight.js -- see page-mermaid.js. }}
-<script src="/static/page-mermaid.js?v={{assetVersion}}" data-mermaid-src="{{#mermaidCdn}}https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js{{/mermaidCdn}}{{^mermaidCdn}}/static/vendor/mermaid/mermaid.min.js?v={{assetVersion}}{{/mermaidCdn}}"{{#mermaidCdn}} data-mermaid-integrity="sha384-HHW54r639fK42Ip0coGF3mz8oSiGn0eEoWNTLs75X7H63pLSDBa0Tqs0RwGmLlXE"{{/mermaidCdn}}></script>
+<script src="/static/page-mermaid.js?v={{assetVersion}}" data-mermaid-src="{{#mermaidCdn}}https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js{{/mermaidCdn}}{{^mermaidCdn}}/static/vendor/mermaid/mermaid.min.js?v={{assetVersion}}{{/mermaidCdn}}"{{#mermaidCdn}} data-mermaid-integrity="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO"{{/mermaidCdn}}></script>
